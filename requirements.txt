@@ -1,0 +1,12 @@
+gradio
+transformers
+torch
+torchvision
+pillow
+accelerate
+reportlab
+sentencepiece
+opencv-python
+torchxrayvision
+lungmask
+SimpleITK

@@ -1,0 +1,137 @@
+Product Requirement Document (PRD) for RadAI
+1. Overview
+Product Name
+
+RadAI
+Product Description
+
+RadAI is a unified, multimodal AI-powered web application designed to assist radiologists and clinicians in hospitals or clinics by automating radiology workflows. It processes medical images (e.g., chest X-rays) using computer vision (CV) for abnormality classification, generative AI (GenAI) for structured report generation, natural language processing (NLP) for report classification and preliminary ICD-10 code suggestions. The app aims to replace legacy radiology reporting systems, reducing manual effort, errors, and time while improving efficiency in diagnostic and administrative tasks.
+Version
+
+1.0 (MVP for Hackathon Prototype)
+Target Audience
+
+    Primary Users: Radiologists, ER doctors, residents in hospitals (especially in resource-limited settings like India).
+    Secondary Users: Hospital admins for billing/ICD coding; Medical students for training.
+    Market: Small to medium hospitals, tele-radiology services, with focus on India (e.g., multilingual support).
+
+Problem Statement
+
+Radiology workflows are time-consuming: Image analysis takes 5–10 minutes per case, report writing adds 5–15 minutes, and ICD coding is error-prone, leading to delays, burnout, and revenue loss. Existing tools are siloed (e.g., separate CV classifiers or report templates), lacking end-to-end integration.
+Solution
+
+A simple, web-based app that uploads an image and delivers a full pipeline output in <2 minute, with explainable results and export options.
+Key Value Proposition
+
+    Saves 70% time per report.
+    Improves accuracy with AI (e.g., 85–95% for common classifications).
+    Free/open-source prototype, scalable to paid hospital integrations.
+    Hackathon-ready demo with high winning potential (multimodal AI trends in 2026).
+
+2. Goals and Objectives
+Business Goals
+
+    Win hackathons (e.g., MedAI, SIIM) by demonstrating innovative, demo-able AI.
+    Validate real-world use: Pilot in 1–2 Coimbatore hospitals post-hackathon.
+    Achieve 95% user satisfaction in demos (via feedback loops).
+
+Product Goals
+
+    MVP: End-to-end pipeline working in a web app.
+    Metrics:
+        Processing time: <30 seconds on CPU.
+        Accuracy: >80% on sample datasets (e.g., ChestX-ray14).
+        User Retention: Intuitive UI with <5 clicks per workflow.
+
+Non-Goals (Out of Scope for MVP)
+
+    Full clinical certification (e.g., FDA/CE – add disclaimers).
+    Mobile app version.
+    Real-time collaboration (e.g., multi-user).
+
+3. Features and Functionality
+Core Features
+
+    Image Upload and Preprocessing
+        Support: DICOM, PNG, JPEG (focus on chest X-rays for MVP).
+        Optional: Patient context input (age, symptoms).
+    Multimodal AI Pipeline
+        PS-6 (CV Classification): Detect abnormalities (e.g., pneumonia, fracture) with confidence scores and heatmaps.
+        PS-4 (GenAI Report Generation): Create structured reports (Technique, Findings, Impression, Recommendations).
+        PS-5 (NLP Report Classification + ICD): Classify urgency/entities; Suggest preliminary ICD-10 codes (top 3–5 with explanations).
+    Multiple Modes
+        Full Auto: End-to-end.
+        Quick Scan: CV only.
+        Report Analyzer: NLP/ICD on existing text.
+        Teaching Mode: Generate report variants for comparison.
+    Output and Export
+        Visuals: Annotated image, editable report text, ICD table.
+        Export: PDF, JSON (for EHR mock integration).
+        Explainability: "Why" for findings/codes.
+    Creative Enhancements
+        Report variants (Concise/Detailed).
+        Multilingual: English + Hindi reports.
+
+User Flows
+
+    Primary Flow: Login (optional) → Upload image → Select mode → View results → Edit/Export → Feedback.
+    Edge Cases: Invalid image → Error message; Low confidence → Flag for human review.
+
+4. User Stories
+
+    As a radiologist, I want to upload a chest X-ray so I can get quick abnormality detections.
+    As a clinician, I want an auto-generated report so I can focus on patient care.
+    As an admin, I want ICD suggestions so billing is faster and accurate.
+    As a student, I want explainable outputs so I can learn from AI decisions.
+
+5. Technical Requirements
+Tech Stack
+
+    Frontend/UI: Gradio (MVP) or Streamlit for rapid prototyping; Bootstrap for polish.
+    Backend/AI: Python with Hugging Face Transformers.
+        Models:
+            CV: keremberke/yolov8m-chest-xray-classification or fine-tuned ViT on Kaggle ChestX-ray14.
+            GenAI: microsoft/BioGPT or quantized Llama-3.1-8B.
+            NLP/ICD: ClinicalBERT fine-tuned on MIMIC-CXR/Kaggle datasets.
+    Deployment: Hugging Face Spaces (free for MVP); Later: Docker + AWS/Heroku.
+    Data: Public datasets (Kaggle ChestX-ray14, MIMIC-CXR for reports/ICD).
+    Performance: CPU-compatible (quantized models); Optional GPU via Spaces.
+    Security: Anonymize data; Disclaimers for non-clinical use.
+
+Dependencies
+
+    Libraries: transformers, torch, pillow, accelerate.
+    Tools: GitHub for version control; YouTube/Kaggle tutorials for beginners.
+
+System Requirements
+
+    Browser: Chrome/Firefox (web app).
+    Hardware: Standard laptop (CPU for dev; GPU optional).
+
+6. Design and UI/UX Guidelines
+
+    Simple, intuitive: One-page dashboard with upload button, mode dropdown, results tabs.
+    Mobile-responsive.
+    Colors: Medical theme (blue/white for trust).
+    Accessibility: Alt text for images; High contrast.
+
+7. Timeline and Milestones
+
+    Week 1: MVP pipeline in Gradio.
+    Week 2: Polish + Deploy.
+    Week 3: Hackathon submission + Feedback iteration.
+    Post-Hackathon: Django migration for production.
+
+8. Risks and Mitigations
+
+    Risk: Model accuracy low → Mitigate: Use pre-trained models + test datasets.
+    Risk: Beginner dev challenges → Mitigate: Step-by-step guidance (e.g., from AI like Grok).
+    Risk: Over-scope → Mitigate: Stick to MVP features.
+
+9. Success Metrics
+
+    Hackathon: Top 3 placement.
+    Real: 100+ demo users; Positive feedback from Coimbatore hospitals.
+    Analytics: Track usage via app logs.
+
+This PRD is iterative – refine based on hackathon feedback.
